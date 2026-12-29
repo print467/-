@@ -1,314 +1,73 @@
-<html lang="th"><head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="PXZ X PANEL">
-    <link rel="apple-touch-icon" href="https://i.postimg.cc/B61yT82J/pr-nhod.jpg">
-    <title>ปริ้นคนโหด X VALORANT V.2 COMPLETE</title>
-
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Montserrat:wght@400;700&display=swap');
-
-        :root {
-            --primary-red: #00d2ff; 
-            --primary-green: #00d2ff;
-            --main: #00d2ff;
-            --neon-glow: 0 0 15px rgba(0, 210, 255, 0.5);
-        }
-
-        @keyframes gradientMove {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        body {
-            margin: 0; padding: 0;
-            background: linear-gradient(-45deg, #001219, #003049, #005f73, #001219);
-            background-size: 400% 400%;
-            animation: gradientMove 12s ease infinite;
-            font-family: 'Montserrat', sans-serif;
-            display: flex; justify-content: center; align-items: center;
-            height: 100vh; color: #fff; overflow: hidden;
-            -webkit-user-select: none;
-        }
-
-        /* --- เพิ่ม: รูปลอยพริ้วๆ --- */
-        .pxz-float-wrap {
-            position: absolute; width: 100%; height: 100%;
-            top: 0; left: 0; z-index: 0; overflow: hidden; pointer-events: none;
-        }
-        .pxz-img {
-            position: absolute; opacity: 0.15; filter: blur(0.5px);
-            animation: pxzFlow 20s linear infinite; bottom: -150px;
-            border-radius: 50%; border: 1.5px solid var(--main); object-fit: cover;
-        }
-        .pxz-img:nth-child(1) { left: 8%; width: 100px; height: 100px; animation-duration: 18s; }
-        .pxz-img:nth-child(2) { left: 35%; width: 45px; height: 45px; animation-duration: 25s; animation-delay: 2s; }
-        .pxz-img:nth-child(3) { left: 60%; width: 130px; height: 130px; animation-duration: 22s; animation-delay: 4s; }
-        .pxz-img:nth-child(4) { left: 85%; width: 75px; height: 75px; animation-duration: 16s; animation-delay: 1s; }
-        @keyframes pxzFlow {
-            0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0; }
-            10% { opacity: 0.15; }
-            50% { transform: translateY(-55vh) rotate(180deg) translateX(90px); }
-            90% { opacity: 0.15; }
-            100% { transform: translateY(-120vh) rotate(360deg) translateX(-30px); opacity: 0; }
-        }
-
-        #particles-js { position: absolute; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
-
-        #toast {
-            position: absolute; top: 30px; right: 30px;
-            padding: 12px 25px; border-radius: 50px; font-size: 13px; font-weight: bold;
-            z-index: 1000; opacity: 0; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            transform: translateY(-20px) scale(0.5); pointer-events: none;
-            backdrop-filter: blur(10px);
-        }
-        .toast-on { background: rgba(0, 210, 255, 0.4); color: #fff; opacity: 1 !important; transform: translateY(0) scale(1) !important; border: 1px solid #00d2ff; }
-        .toast-off { background: rgba(255, 255, 255, 0.1); color: #fff; opacity: 1 !important; transform: translateY(0) scale(1) !important; border: 1px solid rgba(255,255,255,0.2); }
-
-        .glass {
-            background: rgba(5, 10, 15, 0.88);
-            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(0, 217, 255, 0.15);
-            border-radius: 25px; box-shadow: 0 25px 50px rgba(0,0,0,0.8);
-            z-index: 10;
-        }
-
-        #loading-screen { width: 340px; padding: 45px 30px; text-align: center; }
-        .vx-logo-frame {
-            width: 100px; height: 100px; border-radius: 50%;
-            overflow: hidden; border: 3px solid var(--main);
-            box-shadow: 0 0 20px var(--main); margin: 0 auto 20px auto;
-        }
-        .vx-logo-frame img { width: 100%; height: 100%; object-fit: cover; }
-        .progress-box { width: 100%; height: 8px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; }
-        .progress-bar { width: 0%; height: 100%; background: var(--main); box-shadow: 0 0 15px var(--main); transition: width 0.1s; }
-
-        #main-panel { display: none; width: 95vw; max-width: 650px; height: 600px; flex-direction: column; overflow: hidden; position: relative; }
-        .window-header { height: 50px; background: rgba(255,255,255,0.05); display: flex; align-items: center; padding: 0 20px; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.1); }
-        .header-title { font-family: 'Orbitron'; color: var(--main); font-size: 11px; }
-
-        .main-container { display: flex; flex: 1; overflow: hidden; position: relative; }
-        .sidebar { width: 150px; background: rgba(0,0,0,0.5); border-right: 1px solid rgba(255,255,255,0.05); overflow-y: auto; }
-        .nav-item { padding: 22px 10px; text-align: center; font-size: 10px; color: #555; cursor: pointer; font-weight: bold; border-bottom: 1px solid rgba(255,255,255,0.02); }
-        .nav-item.active { color: #fff; background: rgba(0, 210, 255, 0.15); border-left: 4px solid var(--main); text-shadow: 0 0 10px var(--main); }
-
-        .content { flex: 1; padding: 25px; display: none; overflow-y: auto; animation: slideIn 0.4s ease-out; }
-        @keyframes slideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
-        .content.active { display: block; }
-
-        .section-header { font-family: 'Orbitron'; font-size: 12px; color: var(--main); margin: 15px 0; border-left: 4px solid var(--main); padding-left: 10px; }
-        .grid-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .option-item { background: rgba(255, 255, 255, 0.03); padding: 12px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.05); display: flex; align-items: center; gap: 10px; font-size: 10px; }
-        
-        .slider-container { background: rgba(255,255,255,0.02); padding: 15px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.05); margin-bottom: 15px; }
-        .val-text { font-family: 'Orbitron'; color: var(--main); font-weight: bold; }
-        input[type="range"] { width: 100%; -webkit-appearance: none; background: #222; height: 4px; border-radius: 10px; margin-top: 10px; }
-        input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; background: #fff; border-radius: 50%; border: 3px solid var(--main); }
-
-        select { 
-            width: 100%; padding: 15px; background: #000; color: var(--main); 
-            border-radius: 12px; border: 1px solid var(--main); font-family: 'Orbitron'; 
-            font-size: 11px; outline: none; margin-bottom: 20px;
-        }
-        option { padding: 10px; }
-
-        #console-logs { position: absolute; bottom: 60px; right: 20px; width: 180px; height: 80px; background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 8px; font-family: monospace; font-size: 8px; color: var(--main); overflow-y: auto; pointer-events: none; }
-        .btn-game { width: 100%; padding: 18px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); background: #0c1218; color: white; font-weight: bold; cursor: pointer; display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
-        .footer-info { position: absolute; bottom: 10px; width: 100%; display: flex; justify-content: space-around; font-size: 8px; color: #555; font-family: monospace; }
-    </style>
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <title>Dex R6 Preview</title>
+  <style>body { margin: 0; background: #1b1d24; }</style>
 </head>
 <body>
+<script type="module">
+  import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
 
-<div class="pxz-float-wrap">
-    <img src="https://i.postimg.cc/B61yT82J/pr-nhod.jpg" class="pxz-img">
-    <img src="https://i.postimg.cc/B61yT82J/pr-nhod.jpg" class="pxz-img">
-    <img src="https://i.postimg.cc/B61yT82J/pr-nhod.jpg" class="pxz-img">
-    <img src="https://i.postimg.cc/B61yT82J/pr-nhod.jpg" class="pxz-img">
-</div>
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 100);
+  camera.position.set(0, 2.2, 6.5);
 
-<div id="particles-js"><canvas class="particles-js-canvas-el" width="1365" height="957" style="width: 100%; height: 100%;"></canvas></div>
-<div id="toast" class="">SYSTEM ACTIVATED</div>
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setSize(innerWidth, innerHeight);
+  document.body.appendChild(renderer.domElement);
 
-<div id="loading-screen" class="glass" style="opacity: 1; display: block;">
-    <div class="vx-logo-frame">
-        <img src="https://i.postimg.cc/B61yT82J/pr-nhod.jpg">
-    </div>
-    <div style="font-size:12px; color:var(--main); font-weight:bold; letter-spacing:3px; margin-bottom:15px; font-family:'Orbitron'">ปริ้นคนโหด X 12.06</div>
-    <div class="progress-box"><div class="progress-bar" id="bar" style="width: 0%;"></div></div>
-    <div id="p-text" style="margin-top:10px; color:#fff; font-size:10px;">0%</div>                                                                        
-</div>
+  scene.add(new THREE.AmbientLight(0xffffff, 1.1));
+  const dirLight = new THREE.DirectionalLight(0xffffff, 1.2);
+  dirLight.position.set(3, 6, 5);
+  scene.add(dirLight);
 
-<div id="main-panel" class="glass" style="display: none;">
-    <div class="window-header">
-        <div style="display:flex; gap:8px;">
-            <div style="background:#ff5f56; width:10px; height:10px; border-radius:50%"></div>
-            <div style="background:#ffbd2e; width:10px; height:10px; border-radius:50%"></div>
-            <div style="background:#27c93f; width:10px; height:10px; border-radius:50%"></div>
-        </div>
-        <div class="header-title" id="top-fps">PXZ.CN PANEL | 59.6 FPS</div>
-    </div>
+  const loader = new THREE.TextureLoader();
+  const faceTex = loader.load('./face_4.png'); // ใช้ชื่อตามไฟล์ที่แนบจริง
+  faceTex.colorSpace = THREE.SRGBColorSpace;
 
-    <div class="main-container">
-        <div class="sidebar">
-            <div class="nav-item" onclick="popClick(); openTab(event, 'aimbot')">เมนูดูด</div>
-            <div class="nav-item" onclick="popClick(); openTab(event, 'sensi')">ความไวจอ</div>
-            <div class="nav-item" onclick="popClick(); openTab(event, 'fixfps')">ปรับกราฟ</div>
-            <div class="nav-item" onclick="popClick(); openTab(event, 'boster')">กัน</div>
-            <div class="nav-item active" style="color:var(--main)" onclick="popClick(); openTab(event, 'startgame')"> เกม</div>
-        </div>
+  const skinMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(0.878, 0.675, 0.525) });
+  const headMat = [
+    skinMat, skinMat, skinMat, skinMat,
+    new THREE.MeshStandardMaterial({ map: faceTex }), // หน้า (ปรับ UV เพิ่มตามจริง)
+    skinMat
+  ];
 
-        <div id="aimbot" class="content" style="display: none;">
-            <div class="section-header">เมนูดูดต่างๆ</div>
-            <div class="grid-options">
-                <div class="option-item"><input type="checkbox" onchange="notify(this)"> AIMBOT 99%</div>
-                <div class="option-item"><input type="checkbox" onchange="notify(this)"> AIMHEAD 89%</div>
-                <div class="option-item"><input type="checkbox" onchange="notify(this)"> AimBODY 70%</div>
-                <div class="option-item"><input type="checkbox" onchange="notify(this)"> AIMNECK 80%</div>
-                <div class="option-item"><input type="checkbox" onchange="notify(this)"> AIM HIP 70%</div>
-                <div class="option-item"><input type="checkbox" onchange="notify(this)"> AIM testis 40%</div>
-            </div>
-            <div class="section-header">อยากไห้ มันดีแค่ไหน</div>
-            <div class="slider-container">
-                <div style="display:flex; justify-content:space-between; font-size:10px;"><span>ปรับการใช้งาน แย่-ดี</span><span class="val-text" id="suck-val">99%</span></div>
-                <input type="range" min="0" max="100" value="99" oninput="updateVal('suck-val', this.value + '%')">
-            </div>
-        </div>
+  const rig = new THREE.Group();
+  const torso = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 1), skinMat);
+  torso.position.set(0, 2, 0);
+  rig.add(torso);
 
-        <div id="sensi" class="content" style="display: none;">
-            <div class="section-header">จอไว</div>
-            <div class="slider-container">
-                <div style="display:flex; justify-content:space-between; font-size:10px;"><span>ความไวจอ</span><span class="val-text" id="dpi-val">24000</span></div>
-                <input type="range" min="0" max="24000" value="480" oninput="updateVal('dpi-val', this.value)">
-            </div>
-            <div class="slider-container">
-                <div style="display:flex; justify-content:space-between; font-size:10px;"><span>ความไวเมื่อแตะที่จอ</span><span class="val-text" id="ms-val">99999ms</span></div>
-                <input type="range" min="0.1" max="99999" step="0.1" value="0.5" oninput="updateVal('ms-val', this.value + 'ms')">
-            </div>
-            <div class="option-item" style="width:100%"><input type="checkbox" onchange="notify(this)"> บูสต์</div>
-        </div>
+  const head = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.2, 1.2), headMat);
+  head.position.set(0, 3.6, 0);
+  rig.add(head);
 
-        <div id="fixfps" class="content" style="display: none;">
-            <div class="section-header">ปรับ กราฟ ฟิก</div>
-            <div class="slider-container">
-                <div style="display:flex; justify-content:space-between; font-size:10px;">
-                    <span>FPS</span>
-                    <span class="val-text" id="fps-val">12000 FPS</span> </div>
-                <input type="range" min="0" max="12000" value="60" oninput="updateVal('fps-val', this.value + ' FPS')">
+  const addLimb = (w, h, d, x, y, z) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), skinMat);
+    m.position.set(x, y, z);
+    rig.add(m);
+  };
+  addLimb(1, 2, 1, -1.5, 2, 0); // Left Arm
+  addLimb(1, 2, 1,  1.5, 2, 0); // Right Arm
+  addLimb(1, 2, 1, -0.5, 0, 0); // Left Leg
+  addLimb(1, 2, 1,  0.5, 0, 0); // Right Leg
 
-                <br> <div style="display:flex; justify-content:space-between; font-size:10px;">
-                    <span>HZ</span>
-                    <span class="val-text" id="hz-val">12000 HZ</span> </div>
-                <input type="range" min="0" max="12000" value="60" oninput="updateVal('hz-val', this.value + ' HZ')">
-            </div>
-        </div>
+  // จุดยึดทรงผม (71242032892085) — รอ verts ที่ครบก่อนค่อยปั้นจริง
+  const hairAnchor = new THREE.Mesh(
+    new THREE.BoxGeometry(1.3, 0.5, 1.3),
+    new THREE.MeshBasicMaterial({ wireframe: true, color: 0x7aa2f7 })
+  );
+  hairAnchor.position.set(0, 0.55, 0);
+  head.add(hairAnchor);
 
-        <div id="boster" class="content" style="display: none;">
-            <div class="section-header">Anti-Setting</div>
-            <div class="option-item" style="width:100%; margin-bottom:10px;"><input type="checkbox" onchange="toggleBoster(this)">กันติดแบนถาวร</div>
-            <div class="grid-options">
-                <div class="option-item"><input type="checkbox" onchange="notify(this)"> กันแบน</div>
-                <div class="option-item"><input type="checkbox" onchange="notify(this)"> กันโดนรีพอส</div>
-            </div>
-        </div>
+  scene.add(rig);
 
-        <div id="startgame" class="content active" style="display: block;">
-            <div class="section-header">เลือก VERSION (WINDOWS)</div>
-            <select id="device">
-                <option>Windows 1.0</option>
-                <option>Windows 2.0</option>
-                <option>Windows 3.0 / 3.1</option>
-                <option>Windows 95</option>
-                <option>Windows 98</option>
-                <option>Windows ME</option>
-                <option>Windows 2000</option>
-                <option>Windows XP</option>
-                <option>Windows Vista</option>
-                <option>Windows 7</option>
-                <option>Windows 8</option>
-                <option>Windows 8.1</option>
-                <option>Windows 10</option>
-                <option>Windows 11</option>
-            </select>
-            <button class="btn-game" onclick="launchGame('VALORANT')"> <span>กดซิงคืกับเกม</span></button>
-        </div>
-
-        <div id="console-logs"><div id="log-text">System Initialized...</div></div>
-    </div>
-
-    <div class="footer-info">
-        <span>HWID: <b id="hwid-val">READY</b></span>
-        <span>PING: <b id="ping-val">22ms</b></span>
-        <span>SERVER: <b style="color:var(--main)">ผู้สร้าง ปริ้นคนโหด</b></span>
-    </div>
-</div>
-
-<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-<script>
-    const popSound = new Audio("data:audio/wav;base64,UklGRj4AAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YRIDAAAAZv9m/2b/Zv9m/2b/Zv8=");
-    popSound.volume = 0.4;
-    function popClick() { popSound.currentTime = 0; popSound.play(); }
-
-    particlesJS('particles-js', {"particles":{"number":{"value":60},"color":{"value":"#00d2ff"},"opacity":{"value":0.4},"size":{"value":1},"move":{"enable":true,"speed":1.5}}});
-
-    window.onload = function() {
-        let p = 0;
-        const bar = document.getElementById('bar');
-        const txt = document.getElementById('p-text');
-        const inv = setInterval(() => {
-            p += Math.floor(Math.random() * 8) + 2;
-            if(p >= 100) {
-                p = 100; clearInterval(inv);
-                setTimeout(() => {
-                    document.getElementById('loading-screen').style.opacity = '0';
-                    setTimeout(() => {
-                        document.getElementById('loading-screen').style.display = 'none';
-                        document.getElementById('main-panel').style.display = 'flex';
-                        addLog("System Initialized...");
-                    }, 500);
-                }, 500);
-            }
-            bar.style.width = p + '%';
-            txt.innerText = p + '%';
-        }, 60);
-    };
-
-    function addLog(msg) {
-        const log = document.getElementById('log-text');
-        log.innerHTML += `<br>> ${msg}`;
-        document.getElementById('console-logs').scrollTop = 1000;
-    }
-
-    function openTab(e, n) {
-        let c = document.getElementsByClassName("content");
-        for (let i = 0; i < c.length; i++) c[i].style.display = "none";
-        let ni = document.getElementsByClassName("nav-item");
-        for (let i = 0; i < ni.length; i++) ni[i].classList.remove("active");
-        document.getElementById(n).style.display = "block";
-        e.currentTarget.classList.add("active");
-    }
-
-    function notify(checkbox) {
-        popClick();
-        addLog(checkbox.parentElement.innerText.trim() + ": " + (checkbox.checked ? "ON" : "OFF"));
-        const t = document.getElementById('toast');
-        t.innerText = checkbox.checked ? "SYSTEM ACTIVATED" : "OFF";
-        t.className = checkbox.checked ? "toast-on" : "toast-off";
-        setTimeout(() => t.className = "", 2000);
-    }
-
-    function updateVal(id, val) { popClick(); document.getElementById(id).innerText = val; }
-    function toggleBoster(cb) { notify(cb); }
-    function launchGame(g) { popClick(); addLog("Injecting: " + g); setTimeout(() => { window.location.href = "VALORANT://"; }, 1000); }
-
-    document.getElementById('hwid-val').innerText = Math.random().toString(36).substr(2, 8).toUpperCase();
-    setInterval(() => {
-        document.getElementById('top-fps').innerText = `ปริ้น X  ไฟล์ | ${(Math.random() * (60 - 55) + 55).toFixed(1)} FPS`;
-        document.getElementById('ping-val').innerText = (Math.random() * 5 + 20).toFixed(0) + "ms";
-    }, 600);
+  const animate = () => {
+    requestAnimationFrame(animate);
+    rig.rotation.y += 0.01;
+    renderer.render(scene, camera);
+  };
+  animate();
 </script>
-
-</body></html>
+</body>
+</html>
